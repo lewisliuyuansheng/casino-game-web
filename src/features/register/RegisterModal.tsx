@@ -26,11 +26,15 @@ const RegisterModal: React.FC<RegisterModalProps> = ({ isOpen, onClose }) => {
   }, [isOpen, reset]);
 
   return (
-    <Modal 
-      opened={isOpen} 
-      onClose={() => { onClose(); reset(); }} 
-      title="Register" 
-      centered size="md"
+    <Modal
+      opened={isOpen}
+      onClose={() => {
+        onClose();
+        reset();
+      }}
+      title="Register"
+      centered
+      size="md"
     >
       <TextInput
         label="Username"

@@ -26,7 +26,7 @@ const GameDetails: React.FC = () => {
 
   const { name, description, url, minBet, maxBet, winningMultiplier, chanceOfWinning } = game;
   const bet25 = Math.floor(minBet + (maxBet - minBet) * 0.25);
-  const bet50 = Math.floor(minBet + (maxBet - minBet) * 0.50);
+  const bet50 = Math.floor(minBet + (maxBet - minBet) * 0.5);
 
   const placeBet = (amount: number) => {
     if (amount > balance) {
@@ -63,7 +63,9 @@ const GameDetails: React.FC = () => {
         </Breadcrumbs>
         <Title order={1}>{name}</Title>
         <Text>{description}</Text>
-        {url && <Image src={url} alt={name} height={300} style={{ maxWidth: '100%', height: 'auto' }} />}
+        {url && (
+          <Image src={url} alt={name} height={300} style={{ maxWidth: '100%', height: 'auto' }} />
+        )}
         <Text>Current Balance: ${balance.toFixed(2)}</Text>
         <Grid gutter="md">
           <Grid.Col span={3}>

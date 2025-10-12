@@ -5,8 +5,8 @@ export interface Game {
   url: string;
   minBet: number;
   maxBet: number;
-  winningMultiplier: number; 
-  chanceOfWinning: number; 
+  winningMultiplier: number;
+  chanceOfWinning: number;
 }
 
 export interface GamesResponse {

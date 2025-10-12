@@ -2,7 +2,18 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useGames } from './useGames';
 import type { Game } from './typeGames';
-import { Container, Title, Center, SimpleGrid, Card, Text, Button, Image, Flex, TextInput } from '@mantine/core';
+import {
+  Container,
+  Title,
+  Center,
+  SimpleGrid,
+  Card,
+  Text,
+  Button,
+  Image,
+  Flex,
+  TextInput,
+} from '@mantine/core';
 
 const PAGE_SIZE = 8;
 
@@ -24,10 +35,10 @@ const GameList: React.FC = () => {
     if (page === 0) {
       setAllGames(games);
     } else if (page > 0 && games.length > 0) {
-      setAllGames(prev => {
+      setAllGames((prev) => {
         // Prevent duplicates by checking IDs
-        const existingIds = new Set(prev.map(g => g.id));
-        const newGames = games.filter(g => !existingIds.has(g.id));
+        const existingIds = new Set(prev.map((g) => g.id));
+        const newGames = games.filter((g) => !existingIds.has(g.id));
         return [...prev, ...newGames];
       });
     }
@@ -92,16 +103,10 @@ const GameList: React.FC = () => {
           </div>
         ))}
       </SimpleGrid>
-      {allGames.length === 0 && !loading && (
-        <Center h={200}>No games found.</Center>
-      )}
+      {allGames.length === 0 && !loading && <Center h={200}>No games found.</Center>}
       <Flex justify="center" mt="md" gap="md">
-        {(page + 1 < totalPages) && (
-          <Button
-            onClick={() => setPage((prev) => prev + 1)}
-            loading={loading}
-            variant="outline"
-          >
+        {page + 1 < totalPages && (
+          <Button onClick={() => setPage((prev) => prev + 1)} loading={loading} variant="outline">
             See More
           </Button>
         )}

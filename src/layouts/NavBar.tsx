@@ -19,15 +19,18 @@ const NavBar: React.FC = () => {
 
   return (
     <Container size="80%" px="lg" style={{ maxWidth: '1680px' }} h={80}>
-      <Group h="100%" px="md" justify="space-between" align="center" >
+      <Group h="100%" px="md" justify="space-between" align="center">
         <span style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          
-          <Image src="https://www.omegagaming.world/wp-content/uploads/2024/12/1.1-1png.png" radius="md" h={80} w="auto" fit="contain"/>
+          <Image
+            src="https://www.omegagaming.world/wp-content/uploads/2024/12/1.1-1png.png"
+            radius="md"
+            h={80}
+            w="auto"
+            fit="contain"
+          />
           <Title order={2}>OMEGA Gaming</Title>
         </span>
-        {isAuthenticated && (
-          <Title order={4}>Hello {localStorage.getItem('username')},</Title>
-        )}
+        {isAuthenticated && <Title order={4}>Hello {localStorage.getItem('username')},</Title>}
         <Group gap="md">
           <Anchor component={Link} to="/" size="sm">
             Home
@@ -53,7 +56,7 @@ const NavBar: React.FC = () => {
               </Anchor>
             </>
           )}
-        </Group>      
+        </Group>
       </Group>
 
       <LoginModal isOpen={isLoginModalOpen} onClose={closeLoginModal} />

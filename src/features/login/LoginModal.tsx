@@ -12,10 +12,9 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
   const { formData, loading, error, success, handleChange, handleSubmit, reset } = useLogin();
   const { loginState } = useAuth();
 
-  
   useEffect(() => {
     if (success) {
-      loginState(formData.username); 
+      loginState(formData.username);
       onClose();
       reset(); // <-- Reset login state after closing
     }
@@ -26,13 +25,16 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
       reset(); // <-- Reset when modal is closed manually
     }
   }, [isOpen, reset]);
-  
+
   return (
-    <Modal 
-      opened={isOpen} 
-      onClose={() => { onClose(); reset(); }} 
-      title="Login" 
-      centered 
+    <Modal
+      opened={isOpen}
+      onClose={() => {
+        onClose();
+        reset();
+      }}
+      title="Login"
+      centered
       size="md"
     >
       <TextInput

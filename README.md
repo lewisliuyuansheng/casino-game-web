@@ -2,18 +2,20 @@
 
 This React project implements frontend UI features such as login/register, exploring games and place bets on games.
 
- provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
-
 ## System
 
 - React 19 with TypeScript
 - Vite with HMR
-- React Router V7
 - Mantine UI
 - React Redux for state management
-- Custom Hooks to separate business logic from presentation Web Component
+- React Router V7
+- Custom Hooks
+  - Separate business logic from presentation layer of Component
+  - Pagination loading
+- Tests
+  - Jest for unit tests
+  - Cypress for E2E tests and Component Tests
 - ESLint rules
-- Cypress for E2E tests and Component Tests
 
 ## Start
 
