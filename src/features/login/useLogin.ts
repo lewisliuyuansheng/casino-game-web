@@ -2,7 +2,7 @@ import { useState, useCallback } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import type { ApiResponse } from '../../types/api';
 import { showSuccessToast } from '../../types/toast';
-import type { LoginFormData as AuthLoginFormData, LoginResponse } from './typeAuth';
+import type { LoginFormData as AuthLoginFormData, LoginResponse } from '../auth/typeAuth';
 
 export const useLogin = (onClose?: () => void) => {
   const navigate = useNavigate();
@@ -73,6 +73,6 @@ export const useLogin = (onClose?: () => void) => {
     success,
     handleChange,
     handleSubmit,
-    reset
+    reset,
   };
 };

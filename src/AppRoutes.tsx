@@ -5,8 +5,8 @@ import BlogList from './features/blog/BlogList';
 import BlogDetails from './features/blog/BlogDetails';
 import GameList from './features/game/GameList';
 import GameDetails from './features/game/GameDetails';
-import Login from './features/auth/Login';
-import Register from './features/auth/Register';
+import Login from './features/login/Login';
+import Register from './features/register/Register';
 import ProtectedRoute from './layouts/ProtectedRoute';
 
 export const AppRoutes = (

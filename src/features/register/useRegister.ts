@@ -1,7 +1,7 @@
 import { useState, useCallback } from 'react';
 import type { ApiResponse } from '../../types/common';
 import { showSuccessToast } from '../../types/toast';
-import type { RegisterFormData } from './typeAuth';
+import type { RegisterFormData } from '../auth/typeAuth';
 import { useDispatch } from 'react-redux';
 import { setBalance } from '../../redux/userSlice';
 
@@ -96,7 +96,7 @@ export const useRegister = (onClose?: () => void) => {
   };
 
   const reset = useCallback(() => {
-    setFormData({ 
+    setFormData({
       username: '',
       password: '',
       confirmPassword: '',
@@ -115,6 +115,6 @@ export const useRegister = (onClose?: () => void) => {
     handleChange,
     handleDateChange,
     handleSubmit,
-    reset
+    reset,
   };
 };

@@ -3,8 +3,8 @@ import { Group, Title, Anchor, Button, Container, Image } from '@mantine/core';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../features/auth/useAuth';
 import { useAuthModals } from '../features/auth/useAuthModals';
-import LoginModal from '../features/auth/LoginModal';
-import RegisterModal from '../features/auth/RegisterModal';
+import LoginModal from '../features/login/LoginModal';
+import RegisterModal from '../features/register/RegisterModal';
 
 const NavBar: React.FC = () => {
   const { isAuthenticated, handleLogout } = useAuth();

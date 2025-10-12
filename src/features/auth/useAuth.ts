@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useAuthContext } from './useAuthContext';
+import { useAuthContext } from '../../context/useAuthContext';
 
 export const useAuth = () => {
   const { isAuthenticated, username, loginState, logoutState } = useAuthContext();
@@ -25,6 +25,6 @@ export const useAuth = () => {
     isAuthenticated,
     username,
     handleLogout,
-    loginState
+    loginState,
   };
 };

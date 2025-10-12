@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { useLogin } from './useLogin';
-import { useAuth } from './useAuth';
+import { useAuth } from '../auth/useAuth';
 import { Modal, TextInput, Button, Text } from '@mantine/core';
 
 interface LoginModalProps {
