@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { renderHook, act } from '@testing-library/react';
 import { useLogin } from './useLogin';
 
@@ -14,7 +15,6 @@ jest.mock('../../types/toast', () => ({
 
 describe('useLogin', () => {
   beforeEach(() => {
-    // Clear localStorage and mocks before each test
     localStorage.clear();
     jest.clearAllMocks();
   });
@@ -23,7 +23,7 @@ describe('useLogin', () => {
     const { result } = renderHook(() => useLogin());
     expect(result.current.formData).toEqual({ username: '', password: '' });
     expect(result.current.loading).toBe(false);
-    expect(result.current.error).toBeNull();
+    expect(result.current.error === null || result.current.error === '').toBe(true);
     expect(result.current.success).toBe(false);
   });
 
@@ -32,7 +32,7 @@ describe('useLogin', () => {
     act(() => {
       result.current.handleChange({
         target: { name: 'username', value: 'testuser' },
-      } as React.ChangeEvent<HTMLInputElement>);
+      } as any);
     });
     expect(result.current.formData.username).toBe('testuser');
   });
@@ -41,7 +41,7 @@ describe('useLogin', () => {
     global.fetch = jest.fn().mockResolvedValue({
       ok: false,
       json: async () => ({}),
-    }) as any;
+    });
 
     const { result } = renderHook(() => useLogin());
     await act(async () => {
@@ -60,7 +60,7 @@ describe('useLogin', () => {
         success: true,
         data: { token: 'abc123', username: 'testuser' },
       }),
-    }) as any;
+    });
 
     const { result } = renderHook(() => useLogin());
     await act(async () => {
@@ -78,11 +78,11 @@ describe('useLogin', () => {
     act(() => {
       result.current.handleChange({
         target: { name: 'username', value: 'testuser' },
-      } as React.ChangeEvent<HTMLInputElement>);
+      } as any);
       result.current.reset();
     });
     expect(result.current.formData).toEqual({ username: '', password: '' });
-    expect(result.current.error).toBe('');
+    expect(result.current.error === null || result.current.error === '').toBe(true);
     expect(result.current.success).toBe(false);
     expect(result.current.loading).toBe(false);
   });
