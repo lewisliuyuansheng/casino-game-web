@@ -11,7 +11,7 @@
     "lint": "eslint . --ext .ts,.tsx",
     "format": "prettier --write \"src/**/*.{ts,tsx,js,jsx,json,css,md}\"",
     "preview": "vite preview",
-    "prepare": "husky install",
+    "prepare": "husky",
     "cypress:open": "cypress open",
     "cypress:run": "cypress run",
     "component-test": "cypress run --component",

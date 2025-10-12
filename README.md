@@ -1,4 +1,4 @@
-# Purpose 
+# Purpose
 
 This React project implements frontend UI features such as login/register, exploring games and place bets on games.
 
@@ -28,7 +28,7 @@ This React project implements frontend UI features such as login/register, explo
   - Result
     - Web is running at localhost port 5173
     - http://localhost:5173
-  
+
 ## Test
 
 - E2E Tests by Cypress
@@ -38,7 +38,13 @@ This React project implements frontend UI features such as login/register, explo
 - Unit Test by Jest
   - `npm run test`
 
-## UI Screenshot
+## Play Game
+
+- Register a new user via Register link
+- Login using this new user
+- Open Games page
+
+## Sample of UI Screenshot
 
 ![Login](./public/login.png)
 
