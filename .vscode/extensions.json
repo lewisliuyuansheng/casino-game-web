@@ -1,0 +1,13 @@
+{
+  "recommendations": [
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "eamodio.gitlens",
+    "visualstudioexptteam.vscodeintellicode",
+    "mhutchie.git-graph",
+    "Orta.vscode-jest",
+    "firsttris.vscode-jest-runner",
+    "mohsen1.prettify-json",
+    "rvest.vs-code-prettier-eslint",
+  ]
+}
