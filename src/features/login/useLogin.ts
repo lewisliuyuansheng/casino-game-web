@@ -3,6 +3,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import type { ApiResponse } from '../../types/api';
 import { showSuccessToast } from '../../types/toast';
 import type { LoginFormData as AuthLoginFormData, LoginResponse } from '../auth/typeAuth';
+import { useAuthContext } from '../../context/useAuthContext';
 
 export const useLogin = (onClose?: () => void) => {
   const navigate = useNavigate();
@@ -14,6 +15,8 @@ export const useLogin = (onClose?: () => void) => {
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<boolean>(false);
+
+  const { loginState } = useAuthContext();
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -43,12 +46,22 @@ export const useLogin = (onClose?: () => void) => {
         setSuccess(true);
         localStorage.setItem('authToken', data.data.token);
         localStorage.setItem('username', data.data.username);
+
+        loginState(data.data.username);
+
         if (onClose) onClose();
 
         showSuccessToast('login successful!');
-        // Redirect to the referral page or default to home
-        const from = location.state?.from || '/';
-        navigate(from, { replace: true });
+
+        // Navigate after ensuring state updates are processed
+        setTimeout(() => {
+          const from = (location.state as { from?: string })?.from || '/';
+          console.log('Location from:', from);
+          navigate(from, {
+            replace: true,
+            state: undefined,
+          });
+        }, 100);
       } else {
         setError(data.message || 'Token not found');
       }

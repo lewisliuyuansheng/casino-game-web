@@ -8,17 +8,27 @@ export const useAuth = () => {
 
   useEffect(() => {
     const storedUsername = localStorage.getItem('username');
-    if (storedUsername && !isAuthenticated) {
+    const storedToken = localStorage.getItem('authToken');
+
+    if (storedUsername && storedToken && !isAuthenticated) {
       loginState(storedUsername);
-    } else if (!storedUsername && isAuthenticated) {
+    } else if ((!storedUsername || !storedToken) && isAuthenticated) {
       logoutState();
-      navigate('/');
     }
-  }, [isAuthenticated, loginState, logoutState, navigate]);
+  }, [isAuthenticated, loginState, logoutState]);
 
   const handleLogout = () => {
+    console.log('Logout clicked - before logoutState');
     logoutState();
-    navigate('/');
+    console.log('Logout - after logoutState, navigating to home');
+    // Small delay to ensure auth state is updated before navigation
+    setTimeout(() => {
+      navigate('/', {
+        replace: true,
+        state: undefined,
+      });
+      console.log('Logout - navigation completed');
+    }, 50);
   };
 
   return {

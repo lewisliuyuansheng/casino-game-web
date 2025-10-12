@@ -6,7 +6,7 @@ const Login: React.FC = () => {
   const { formData, loading, error, success, handleChange, handleSubmit } = useLogin();
 
   return (
-    <Container size="sm" p="md">
+    <Container size="sm" p="md" w={500}>
       <Paper shadow="sm" p="lg" withBorder>
         <Title order={1} mb="lg">
           Login

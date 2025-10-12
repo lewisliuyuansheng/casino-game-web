@@ -26,6 +26,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   const logoutState = () => {
     localStorage.removeItem('username');
+    localStorage.removeItem('authToken');
     setAuthState({ isAuthenticated: false, username: null });
   };
 
